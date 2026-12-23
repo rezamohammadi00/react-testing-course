@@ -2,10 +2,10 @@ import { useState } from "react";
 
 interface Props {
   onSearch: (username: string) => void;
-  loading: boolean;
+  loading?: boolean;
 }
 
-export default function SearchBar({ onSearch, loading }: Props) {
+export default function SearchBar({ onSearch, loading = false }: Props) {
   const [input, setInput] = useState("");
   const [validationError, setValidationError] = useState("");
 
