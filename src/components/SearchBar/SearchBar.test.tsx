@@ -1,20 +1,36 @@
 import { describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import SearchBar from "./SearchBar";
 
 describe("SearchBar", () => {
-  it("renders the input and search button", () => {
+  it("renders the input and search button", async () => {
     render(<SearchBar onSearch={vi.fn()} />);
+    // screen.debug();
 
     const input = screen.getByRole("textbox", {
       name: /github username/i,
     });
+    // screen.debug(input);
     expect(input).toBeInTheDocument();
 
     const submitBtn = screen.getByRole("button", {
       name: /search/i, //✉️: case insensitive
     });
     expect(submitBtn).toBeInTheDocument();
+  });
+
+  it("calls onSearch when the search button is clicked", async () => {
+    const user = userEvent.setup();
+    const mockHandler = vi.fn();
+    render(<SearchBar onSearch={mockHandler} />);
+
+    const submitBtn = screen.getByRole("button", {
+      name: /search/i,
+    });
+    await user.click(submitBtn);
+
+    expect(mockHandler.mock.calls).toHaveLength(1);
   });
 });
 

@@ -11,10 +11,10 @@ export default function SearchBar({ onSearch, loading = false }: Props) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) {
-      setValidationError("Please enter a GitHub username.");
-      return;
-    }
+    // if (!input.trim()) {
+    //   setValidationError("Please enter a GitHub username.");
+    //   return;
+    // }
     setValidationError("");
     onSearch(input.trim());
   };
