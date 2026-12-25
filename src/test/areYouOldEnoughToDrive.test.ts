@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { areYouOldEnoughToDrive } from "./areYouOldEnoughToDrive";
-import { randomInt } from "./randomInt";
+import { areYouOldEnoughToDrive } from "../utils/areYouOldEnoughToDrive";
+import { randomInt } from "../utils/randomInt";
 
 describe("areYouOldEnoughToDrive", () => {
   it("return true when age >= 18", () => {

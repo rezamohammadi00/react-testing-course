@@ -6,9 +6,9 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  //✉️:
   test: {
-    environment: "jsdom",
-    globals: true, //✉️: With globals: true, there is no need to import keywords such as describe, test and expect into the tests.
+    environment: "jsdom", //✉️: Vitest has two runtime modes.The default mode is to run in a Node.js environment.so we need to switch to jsdom.
     setupFiles: "./src/testSetup.ts",
   },
 });
