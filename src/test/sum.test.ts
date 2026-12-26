@@ -1,3 +1,5 @@
+//✉️: __test__ === test
+
 //✉️: how can i write tests for util functions?
 
 import { describe, expect, it } from "vitest";
