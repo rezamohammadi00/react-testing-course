@@ -9,6 +9,6 @@ export default defineConfig({
   //✉️:
   test: {
     environment: "jsdom", //✉️: Vitest has two runtime modes.The default mode is to run in a Node.js environment.so we need to switch to jsdom.
-    setupFiles: "./src/testSetup.ts",
+    setupFiles: "./src/test/testSetup.ts",
   },
 });
